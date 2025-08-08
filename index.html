@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premier Construction Services</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#00CFFF',secondary:'#2D3748'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+.font-poppins { font-family: 'Poppins', sans-serif; }
+.font-opensans { font-family: 'Open Sans', sans-serif; }
+.typewriter { overflow: hidden; border-right: 2px solid #00CFFF; white-space: nowrap; animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite; }
+@keyframes typing { from { width: 0; } to { width: 100%; } }
+@keyframes blink-caret { from, to { border-color: transparent; } 50% { border-color: #00CFFF; } }
+.parallax-bg { background-attachment: fixed; background-position: center; background-repeat: no-repeat; background-size: cover; }
+.glassmorphism { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+.counter { font-size: 3rem; font-weight: 700; color: #00CFFF; }
+.ripple-effect { position: relative; overflow: hidden; }
+.ripple-effect::before { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.3); transition: width 0.6s, height 0.6s, top 0.6s, left 0.6s; transform: translate(-50%, -50%); }
+.ripple-effect:hover::before { width: 300px; height: 300px; }
+.loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #00CFFF 0%, #2D3748 100%); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+.loader-content { text-align: center; color: white; }
+.logo-animation { animation: logoZoom 2s ease-out forwards; }
+@keyframes logoZoom { 0% { transform: scale(0) rotateY(180deg); opacity: 0; } 50% { transform: scale(1.2) rotateY(90deg); opacity: 0.8; } 100% { transform: scale(1) rotateY(0deg); opacity: 1; } }
+.fade-in-up { animation: fadeInUp 1s ease-out forwards; opacity: 0; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.construction-icon { animation: constructionMove 3s ease-in-out infinite; }
+@keyframes constructionMove { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(5deg); } }
+</style>
+</head>
+<body class="font-opensans">
+<div id="loader" class="loader-overlay">
+<div class="loader-content">
+<div class="logo-animation mb-8">
+<div class="text-6xl font-['Pacifico'] text-white mb-4">
+</div>
+<img src="skyline_planners_and_builders-removebg-preview.png" alt="Logo" class="h-22 w-auto" />
+<div class="w-16 h-1 bg-primary mx-auto"></div>
+</div>
+<div class="text-xl font-poppins mb-8 fade-in-up" style="animation-delay: 1s;">We design your dreams</div>
+<div class="w-64 h-2 bg-white bg-opacity-20 rounded-full mx-auto overflow-hidden">
+<div id="loadingBar" class="h-full bg-primary rounded-full transition-all duration-300" style="width: 0%;"></div>
+</div>
+</div>
+</div>
+<nav class="fixed top-0 w-full bg-white bg-opacity-50 backdrop-blur-sm z-50 shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+        <a href="index.html">
+    <div class="flex flex-col items-center">
+      <img src="skyline_planners_and_builders-removebg-preview.png" alt="Logo" class="h-12 w-auto" />
+      <div class="text font-['Pacifico'] text-primary ">Skyline planners & builders</div>
+    </div>
+</a>
+
+<div class="hidden md:flex space-x-8">
+<a href="index.html" class="text-primary hover:text-secondary transition-colors duration-300 font-medium">Home</a>
+<a href="About-Us.html" class="text-secondary hover:text-primary transition-colors duration-300 font-medium">About</a>
+<a href="Our-Service-Offerrings.html" class="text-secondary hover:text-primary transition-colors duration-300 font-medium">Services</a>
+<a href="Our-Projects.html" class="text-secondary hover:text-primary transition-colors duration-300 font-medium">Projects</a>
+<a href="Contact.html" class="text-secondary hover:text-primary transition-colors duration-300 font-medium">Contact</a>
+</div>
+<a href="contruction-quotation.html" >
+<button class="bg-primary text-white px-6 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-all duration-300 ripple-effect whitespace-nowrap">Get Quote</button>
+</a>
+</div>
+</div>
+</nav>
+<section id="home" class="relative min-h-screen flex items-center">
+<div class="absolute inset-0 overflow-hidden">
+<video autoplay loop muted playsinline class="absolute w-full h-full object-cover">
+<source src="https://public.readdy.ai/ai/video_res/874aaa01-ab72-41e6-9bde-866cb4089fa8.mp4" type="video/mp4">
+</video>
+<div class="absolute inset-0 bg-gradient-to-r from-black via-black to-transparent opacity-70"></div>
+</div>
+<div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="max-w-3xl">
+<h1 class="text-5xl md:text-6xl lg:text-7xl font-poppins font-bold text-white mb-6 leading-tight">
+Building Tomorrow's <span class="text-primary">Skyline</span>
+</h1>
+<div class="text-xl md:text-2xl text-white mb-8 typewriter font-medium">We design your dreams</div>
+<p class="text-lg text-gray-200 mb-10 max-w-2xl leading-relaxed">From concept to completion, we transform architectural visions into stunning realities. Experience premium construction services that exceed expectations and deliver lasting value.</p>
+<div class="flex flex-col sm:flex-row gap-4">
+    <a href="contruction-quotation.html">
+<button class="bg-primary text-white px-8 py-4 !rounded-button font-semibold text-lg hover:bg-opacity-90 transition-all duration-300 ripple-effect whitespace-nowrap">Get Free Quote</button>
+</a>
+<a href="Our-Projects.html">
+<button class="border-2 border-white text-white px-8 py-4 !rounded-button font-semibold text-lg hover:bg-white hover:text-secondary transition-all duration-300 ripple-effect whitespace-nowrap">View Projects</button>
+</a>
+</div>
+</div>
+</div>
+</section>
+<section id="stats" class="py-20 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+<div class="transform hover:scale-105 transition-transform duration-300">
+<div class="counter" data-target="25">0</div>
+<div class="text-secondary font-poppins font-semibold text-lg">Years Experience</div>
+</div>
+<div class="transform hover:scale-105 transition-transform duration-300">
+<div class="counter" data-target="450">0</div>
+<div class="text-secondary font-poppins font-semibold text-lg">Projects Completed</div>
+</div>
+<div class="transform hover:scale-105 transition-transform duration-300">
+<div class="counter" data-target="15">0</div>
+<div class="text-secondary font-poppins font-semibold text-lg">Cities Served</div>
+</div>
+<div class="transform hover:scale-105 transition-transform duration-300">
+<div class="counter" data-target="98">0</div>
+<div class="text-secondary font-poppins font-semibold text-lg">Client Satisfaction %</div>
+</div>
+</div>
+</div>
+</section>
+<section id="about" class="py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="text-4xl md:text-5xl font-poppins font-bold text-secondary mb-6">Who We Are</h2>
+<p class="text-lg text-gray-600 mb-6 leading-relaxed">We are a premier construction company dedicated to transforming architectural dreams into breathtaking realities. With over two decades of expertise, we've established ourselves as industry leaders in delivering exceptional construction solutions.</p>
+<p class="text-lg text-gray-600 mb-8 leading-relaxed">Our commitment to innovation, quality craftsmanship, and client satisfaction has earned us recognition across multiple cities, completing over 450 successful projects that stand as testaments to our excellence.</p>
+<div class="grid grid-cols-2 gap-6">
+<div class="flex items-center space-x-3">
+<div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg">
+<i class="ri-award-line text-xl"></i>
+</div>
+<div>
+<div class="font-poppins font-semibold text-secondary">Award Winning</div>
+<div class="text-sm text-gray-500">Industry Recognition</div>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg">
+<i class="ri-shield-check-line text-xl"></i>
+</div>
+<div>
+<div class="font-poppins font-semibold text-secondary">Licensed & Insured</div>
+<div class="text-sm text-gray-500">Full Protection</div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<img src="https://readdy.ai/api/search-image?query=Professional%20construction%20team%20wearing%20hard%20hats%20and%20safety%20vests%20standing%20in%20front%20of%20modern%20building%20construction%20site%2C%20diverse%20group%20of%20architects%20and%20engineers%20reviewing%20blueprints%2C%20bright%20natural%20lighting%20with%20construction%20cranes%20in%20background&width=600&height=800&seq=about-team&orientation=portrait" alt="Our Team" class="rounded-2xl shadow-2xl object-cover w-full h-96">
+<div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-lg">
+<div class="text-2xl font-poppins font-bold text-primary">450+</div>
+<div class="text-secondary font-medium">Successful Projects</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="vision" class="py-20 relative overflow-hidden" style="background-image: url('https://readdy.ai/api/search-image?query=Abstract%20architectural%20blueprint%20patterns%20with%20geometric%20lines%20and%20construction%20elements%2C%20modern%20minimalist%20design%20with%20blue%20and%20white%20color%20scheme%2C%20clean%20professional%20background%20for%20construction%20company&width=1920&height=600&seq=vision-bg&orientation=landscape'); background-size: cover; background-position: center;">
+<div class="absolute inset-0 bg-primary bg-opacity-90"></div>
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<h2 class="text-4xl md:text-5xl font-poppins font-bold text-white mb-8">Our Vision</h2>
+<p class="text-xl text-white mb-16 max-w-3xl mx-auto leading-relaxed">To be the leading force in transforming skylines and communities through innovative construction solutions that inspire, endure, and exceed expectations.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="glassmorphism p-8 rounded-2xl transform hover:scale-105 transition-all duration-300">
+<div class="w-16 h-16 flex items-center justify-center bg-white bg-opacity-20 rounded-xl mx-auto mb-6 construction-icon">
+<i class="ri-building-line text-3xl text-white"></i>
+</div>
+<h3 class="text-xl font-poppins font-semibold text-white mb-4">Innovation</h3>
+<p class="text-white text-opacity-90">Embracing cutting-edge technologies and sustainable practices to deliver future-ready construction solutions.</p>
+</div>
+<div class="glassmorphism p-8 rounded-2xl transform hover:scale-105 transition-all duration-300">
+<div class="w-16 h-16 flex items-center justify-center bg-white bg-opacity-20 rounded-xl mx-auto mb-6 construction-icon" style="animation-delay: 0.2s;">
+<i class="ri-hammer-line text-3xl text-white"></i>
+</div>
+<h3 class="text-xl font-poppins font-semibold text-white mb-4">Craftsmanship</h3>
+<p class="text-white text-opacity-90">Maintaining the highest standards of quality and attention to detail in every project we undertake.</p>
+</div>
+<div class="glassmorphism p-8 rounded-2xl transform hover:scale-105 transition-all duration-300">
+<div class="w-16 h-16 flex items-center justify-center bg-white bg-opacity-20 rounded-xl mx-auto mb-6 construction-icon" style="animation-delay: 0.4s;">
+<i class="ri-heart-line text-3xl text-white"></i>
+</div>
+<h3 class="text-xl font-poppins font-semibold text-white mb-4">Dedication</h3>
+<p class="text-white text-opacity-90">Committed to building lasting relationships and delivering projects that exceed client expectations.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-32 parallax-bg" style="background-image: url('https://readdy.ai/api/search-image?query=Minimalist%20construction%20blueprint%20with%20architectural%20drawings%20and%20measuring%20tools%20on%20white%20background%2C%20clean%20professional%20workspace%20with%20ruler%20compass%20and%20pencil%2C%20geometric%20patterns%20and%20technical%20lines&width=1920&height=400&seq=parallax-strip&orientation=landscape');">
+<div class="bg-black bg-opacity-50 py-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<h2 class="text-4xl md:text-6xl font-poppins font-bold text-white leading-tight">
+Your Vision, <span class="text-primary">Our Blueprint</span>
+</h2>
+</div>
+</div>
+</section>
+<section id="services" class="py-20 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-4xl md:text-5xl font-poppins font-bold text-secondary mb-6">Our Services</h2>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">Comprehensive construction solutions tailored to meet your unique requirements and exceed your expectations.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group">
+<div class="h-48 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Modern%20residential%20house%20construction%20with%20contemporary%20architecture%2C%20clean%20lines%20and%20large%20windows%2C%20construction%20workers%20and%20equipment%20visible%2C%20bright%20daylight%20photography%20with%20professional%20composition&width=400&height=300&seq=residential&orientation=landscape" alt="Residential Construction" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+</div>
+<div class="p-6">
+<div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg mb-4">
+<i class="ri-home-line text-xl"></i>
+</div>
+<h3 class="text-xl font-poppins font-semibold text-secondary mb-3">Residential Construction</h3>
+<p class="text-gray-600 mb-4">Custom homes and residential developments built with precision, quality materials, and attention to every detail.</p>
+<!-- <a href="#" class="text-primary font-medium hover:text-secondary transition-colors duration-300">Learn More →</a> -->
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group">
+<div class="h-48 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Commercial%20office%20building%20construction%20site%20with%20glass%20facade%20and%20steel%20framework%2C%20modern%20architectural%20design%20with%20construction%20cranes%20and%20workers%2C%20professional%20urban%20development%20photography&width=400&height=300&seq=commercial&orientation=landscape" alt="Commercial Construction" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+</div>
+<div class="p-6">
+<div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg mb-4">
+<i class="ri-building-2-line text-xl"></i>
+</div>
+<h3 class="text-xl font-poppins font-semibold text-secondary mb-3">Commercial Construction</h3>
+<p class="text-gray-600 mb-4">Office buildings, retail spaces, and commercial complexes designed for functionality and aesthetic appeal.</p>
+<!-- <a href="#" class="text-primary font-medium hover:text-secondary transition-colors duration-300">Learn More →</a> -->
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group">
+<div class="h-48 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Industrial%20construction%20facility%20with%20steel%20structures%20and%20heavy%20machinery%2C%20large-scale%20manufacturing%20plant%20under%20construction%2C%20industrial%20architecture%20with%20concrete%20and%20metal%20framework&width=400&height=300&seq=industrial&orientation=landscape" alt="Industrial Construction" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+</div>
+<div class="p-6">
+<div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg mb-4">
+<i class="ri-factory-line text-xl"></i>
+</div>
+<h3 class="text-xl font-poppins font-semibold text-secondary mb-3">Industrial Construction</h3>
+<p class="text-gray-600 mb-4">Manufacturing facilities, warehouses, and industrial complexes built to meet specific operational requirements.</p>
+<!-- <a href="#" class="text-primary font-medium hover:text-secondary transition-colors duration-300">Learn More →</a> -->
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group">
+<div class="h-48 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Home%20renovation%20and%20remodeling%20project%20showing%20before%20and%20after%20transformation%2C%20modern%20kitchen%20and%20bathroom%20renovation%20with%20contemporary%20fixtures%20and%20finishes%2C%20interior%20construction%20work&width=400&height=300&seq=renovation&orientation=landscape" alt="Renovation Services" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+</div>
+<div class="p-6">
+<div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg mb-4">
+<i class="ri-tools-line text-xl"></i>
+</div>
+<h3 class="text-xl font-poppins font-semibold text-secondary mb-3">Renovation & Remodeling</h3>
+<p class="text-gray-600 mb-4">Transform existing spaces with our comprehensive renovation services, from concept to completion.</p>
+<!-- <a href="#" class="text-primary font-medium hover:text-secondary transition-colors duration-300">Learn More →</a> -->
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group">
+<div class="h-48 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Construction%20project%20management%20team%20reviewing%20architectural%20blueprints%20and%20construction%20plans%2C%20professional%20consultation%20meeting%20with%20hard%20hats%20and%20safety%20equipment%2C%20project%20coordination&width=400&height=300&seq=management&orientation=landscape" alt="Project Management" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+</div>
+<div class="p-6">
+<div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg mb-4">
+<i class="ri-clipboard-line text-xl"></i>
+</div>
+<h3 class="text-xl font-poppins font-semibold text-secondary mb-3">Project Management</h3>
+<p class="text-gray-600 mb-4">End-to-end project management ensuring timely delivery, budget compliance, and quality assurance.</p>
+<!-- <a href="#" class="text-primary font-medium hover:text-secondary transition-colors duration-300">Learn More →</a> -->
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group">
+<div class="h-48 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Architectural%20design%20consultation%20with%20blueprints%20and%203D%20models%2C%20professional%20architects%20working%20on%20construction%20plans%2C%20design%20studio%20with%20modern%20technology%20and%20planning%20tools&width=400&height=300&seq=consulting&orientation=landscape" alt="Design Consulting" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+</div>
+<div class="p-6">
+<div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg mb-4">
+<i class="ri-compass-3-line text-xl"></i>
+</div>
+<h3 class="text-xl font-poppins font-semibold text-secondary mb-3">Design & Consulting</h3>
+<p class="text-gray-600 mb-4">Expert architectural design and consulting services to bring your vision to life with innovative solutions.</p>
+<!-- <a href="#" class="text-primary font-medium hover:text-secondary transition-colors duration-300">Learn More →</a> -->
+</div>
+</div>
+</div>
+<a href="#" class="text-secondary font-medium text-right block ml-auto w-fit  mt-5 hover:text-primary transition-colors duration-300">Learn More →</a>
+</div>
+
+</section>
+<section id="projects" class="py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-4xl md:text-5xl font-poppins font-bold text-secondary mb-6">Featured Projects</h2>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">Explore our portfolio of exceptional construction projects that showcase our commitment to excellence and innovation.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-2xl">
+<img src="https://readdy.ai/api/search-image?query=Luxury%20modern%20skyscraper%20with%20glass%20facade%20and%20contemporary%20architecture%2C%20downtown%20urban%20development%20project%20completed%2C%20professional%20architectural%20photography%20with%20dramatic%20lighting%20and%20city%20skyline&width=600&height=400&seq=project1&orientation=landscape" alt="Metropolitan Tower" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<h3 class="text-2xl font-poppins font-bold mb-2">Metropolitan Tower</h3>
+<p class="text-lg">45-story luxury residential complex in downtown</p>
+</div>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-2xl">
+<img src="https://readdy.ai/api/search-image?query=Modern%20shopping%20mall%20exterior%20with%20contemporary%20design%20and%20large%20glass%20windows%2C%20commercial%20retail%20complex%20with%20pedestrian%20walkways%20and%20landscaping%2C%20professional%20architectural%20photography&width=600&height=400&seq=project2&orientation=landscape" alt="Riverside Shopping Complex" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<h3 class="text-2xl font-poppins font-bold mb-2">Riverside Shopping Complex</h3>
+<p class="text-lg">200,000 sq ft retail and entertainment destination</p>
+</div>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-2xl">
+<img src="https://readdy.ai/api/search-image?query=Sustainable%20eco-friendly%20office%20building%20with%20green%20architecture%20and%20solar%20panels%2C%20modern%20corporate%20headquarters%20with%20environmentally%20conscious%20design%2C%20LEED%20certified%20construction%20project&width=600&height=400&seq=project3&orientation=landscape" alt="Green Tech Campus" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<h3 class="text-2xl font-poppins font-bold mb-2">Green Tech Campus</h3>
+<p class="text-lg">LEED-certified sustainable office complex</p>
+</div>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-2xl">
+<img src="https://readdy.ai/api/search-image?query=Luxury%20residential%20community%20with%20modern%20townhouses%20and%20landscaped%20gardens%2C%20upscale%20housing%20development%20with%20contemporary%20architecture%20and%20premium%20amenities%2C%20family-friendly%20neighborhood%20design&width=600&height=400&seq=project4&orientation=landscape" alt="Heritage Homes" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<h3 class="text-2xl font-poppins font-bold mb-2">Heritage Homes</h3>
+<p class="text-lg">Premium residential community with 150 homes</p>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center mt-12">
+<a href="Our-Projects.html">
+<button class="bg-primary text-white px-8 py-4 !rounded-button font-semibold text-lg hover:bg-opacity-90 transition-all duration-300 ripple-effect whitespace-nowrap">View All Projects</button>
+</a>
+</div>
+</div>
+</section>
+<section id="contact" class="py-20 bg-secondary">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-4xl md:text-5xl font-poppins font-bold text-white mb-6">Ready to Build Your Dream?</h2>
+<p class="text-xl text-gray-300 max-w-3xl mx-auto">Get in touch with our expert team to discuss your construction project and receive a personalized quote.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+<div>
+<div class="space-y-8">
+<div class="flex items-start space-x-4">
+<div class="w-12 h-12 flex items-center justify-center bg-primary rounded-lg flex-shrink-0">
+<i class="ri-map-pin-line text-xl text-white"></i>
+</div>
+<div>
+<h3 class="text-xl font-poppins font-semibold text-white mb-2">Our Location</h3>
+<p class="text-gray-300">Anjuman Street,Corporation Bank,<br>Guntakal, 515801</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="w-12 h-12 flex items-center justify-center bg-primary rounded-lg flex-shrink-0">
+<i class="ri-phone-line text-xl text-white"></i>
+</div>
+<div>
+<h3 class="text-xl font-poppins font-semibold text-white mb-2">Call Us</h3>
+<a href="tel:+916300115501" class="text-primary hover:text-secondary transition-colors duration-300">
+<p class="text-gray-300">+91 (630) 011-5501</p>
+</a>
+<a href="tel:+919492685453" class="text-primary hover:text-secondary transition-colors duration-300">               
+<p class="text-gray-300">+91 (949) 268-5453</p>
+</a>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="w-12 h-12 flex items-center justify-center bg-primary rounded-lg flex-shrink-0">
+<i class="ri-mail-line text-xl text-white"></i>
+</div>
+<div>
+<h3 class="text-xl font-poppins font-semibold text-white mb-2">Email Us</h3>
+<a href="mailto:info@constructionpro.com" class="text-primary hover:text-secondary transition-colors duration-300">
+<p class="text-gray-300">info@constructionpro.com</p>
+</a>
+<a href="mailto:projects@constructionpro.com" class="text-primary hover:text-secondary transition-colors duration-300">
+<p class="text-gray-300">projects@constructionpro.com</p>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-8">
+<form action="form-handler.php" method="POST" class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium text-secondary mb-2">First Name</label>
+<input type="text" name="firstName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm" placeholder="John">
+</div>
+<div>
+<label class="block text-sm font-medium text-secondary mb-2">Last Name</label>
+<input type="text" name="lastName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm" placeholder="Doe">
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-secondary mb-2">Email</label>
+<input type="email" name="email"  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm" placeholder="john.doe@example.com">
+</div>
+<div>
+<label class="block text-sm font-medium text-secondary mb-2">Phone</label>
+<input type="tel" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm" placeholder="+1 (555) 123-4567">
+</div>
+<div>
+<label class="block text-sm font-medium text-secondary mb-2">Project Type</label>
+<div class="relative">
+<button type="button" name="projectType" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm text-left bg-white flex items-center justify-between" onclick="toggleDropdown()">
+<span id="selectedOption">Select project type</span>
+<i class="ri-arrow-down-s-line"></i>
+</button>
+<div id="dropdown" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 shadow-lg z-10 hidden">
+<div class="py-1">
+<div class="px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectOption('Residential Construction')">Residential Construction</div>
+<div class="px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectOption('Commercial Construction')">Commercial Construction</div>
+<div class="px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectOption('Industrial Construction')">Industrial Construction</div>
+<div class="px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectOption('Renovation & Remodeling')">Renovation & Remodeling</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-secondary mb-2">Message</label>
+<textarea rows="4"  name="message" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm resize-none" placeholder="Tell us about your project..."></textarea>
+</div>
+<button type="submit" class="w-full bg-primary text-white py-4 !rounded-button font-semibold text-lg hover:bg-opacity-90 transition-all duration-300 ripple-effect whitespace-nowrap">Send Message</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<footer class="bg-black text-white py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div>
+<a href="index.html">
+    <div class="flex flex-col items-center">
+      <img src="skyline_planners_and_builders-removebg-preview.png" alt="Logo" class="h-12 w-auto" />
+      <div class="text font-['Pacifico'] text-primary ">Skyline planners & builders</div>
+    </div>
+</a><p class="text-gray-400 mb-6">Building tomorrow's skyline with precision, quality, and innovation. Your trusted construction partner for over 25 years.</p>
+<div class="flex space-x-4">
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-facebook-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-twitter-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-linkedin-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-instagram-fill"></i>
+</a>
+</div>
+</div>
+<div>
+<h3 class="text-lg font-poppins font-semibold mb-4">Services</h3>
+<ul class="space-y-2">
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Residential Construction</a></li>
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Commercial Construction</a></li>
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Industrial Construction</a></li>
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Renovation Services</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-poppins font-semibold mb-4">Company</h3>
+<ul class="space-y-2">
+<li><a href="About-Us.html" class="text-gray-400 hover:text-primary transition-colors duration-300">About Us</a></li>
+<li><a href="About-Us.html#founders" class="text-gray-400 hover:text-primary transition-colors duration-300">Our Co-founders</a></li>
+<li><a href="About-Us.html#timeline" class="text-gray-400 hover:text-primary transition-colors duration-300">Our Journey</a></li>
+<li><a href="About-Us.html#trust" class="text-gray-400 hover:text-primary transition-colors duration-300">Clients & Trust</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-poppins font-semibold mb-4">Contact Info</h3>
+<div class="space-y-3">
+<div class="flex items-center space-x-3">
+<i class="ri-map-pin-line text-primary"></i>
+<span class="text-gray-400 text-sm">Anjuman Street, Corporation Bank, Guntakal, 515801</span>
+</div>
+<div class="flex items-center space-x-3">
+<i class="ri-phone-line text-primary"></i>
+<a href="tel:+916300115501" class="text-gray-400 text-sm hover:text-primary transition-colors duration-300">+1 (630) 011-5501</a>
+</div>
+<div class="flex items-center space-x-3">
+<i class="ri-mail-line text-primary"></i>
+<a href="mailto:info@SkylinePlanners&Builders.com" class="text-gray-400 text-sm hover:text-primary transition-colors duration-300">info@SkylinePlanners&Builders.com</a>
+</div>  
+<!-- <span class="text-gray-400 text-sm">info@SkylinePlanners&Builders.com</span> -->
+</div>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-800 mt-8 pt-8 text-center">
+<p class="text-gray-400">&copy; 2025 Skyline Planners & Builders. All rights reserved. | Privacy Policy | Terms of Service</p>
+</div>
+</div>
+</footer>
+<script id="loader-script">
+document.addEventListener('DOMContentLoaded', function() {
+const loader = document.getElementById('loader');
+const loadingBar = document.getElementById('loadingBar');
+let progress = 0;
+const interval = setInterval(() => {
+progress += Math.random() * 15;
+if (progress >= 100) {
+progress = 100;
+clearInterval(interval);
+setTimeout(() => {
+loader.style.opacity = '0';
+setTimeout(() => {
+loader.style.display = 'none';
+}, 500);
+}, 500);
+}
+loadingBar.style.width = progress + '%';
+}, 100);
+});
+</script>
+<script id="counter-animation">
+document.addEventListener('DOMContentLoaded', function() {
+const counters = document.querySelectorAll('.counter');
+const observerOptions = {
+threshold: 0.5,
+rootMargin: '0px 0px -100px 0px'
+};
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+const counter = entry.target;
+const target = parseInt(counter.getAttribute('data-target'));
+let current = 0;
+const increment = target / 50;
+const updateCounter = () => {
+if (current < target) {
+current += increment;
+counter.textContent = Math.ceil(current);
+requestAnimationFrame(updateCounter);
+} else {
+counter.textContent = target;
+}
+};
+updateCounter();
+observer.unobserve(counter);
+}
+});
+}, observerOptions);
+counters.forEach(counter => observer.observe(counter));
+});
+</script>
+<script id="dropdown-functionality">
+function toggleDropdown() {
+const dropdown = document.getElementById('dropdown');
+dropdown.classList.toggle('hidden');
+}
+function selectOption(option) {
+document.getElementById('selectedOption').textContent = option;
+document.getElementById('dropdown').classList.add('hidden');
+}
+document.addEventListener('click', function(e) {
+const dropdown = document.getElementById('dropdown');
+const button = dropdown?.previousElementSibling;
+if (button && !button.contains(e.target) && !dropdown.contains(e.target)) {
+dropdown.classList.add('hidden');
+}
+});
+</script>
+<script id="smooth-scrolling">
+document.addEventListener('DOMContentLoaded', function() {
+const links = document.querySelectorAll('a[href^="#"]');
+links.forEach(link => {
+link.addEventListener('click', function(e) {
+e.preventDefault();
+const target = document.querySelector(this.getAttribute('href'));
+if (target) {
+target.scrollIntoView({
+behavior: 'smooth',
+block: 'start'
+});
+}
+});
+});
+});
+</script>
+</body>
+</html>

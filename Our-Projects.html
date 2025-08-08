@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects Portfolio - Premier Construction Services</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#00CFFF',secondary:'#2D3748'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+.font-poppins { font-family: 'Poppins', sans-serif; }
+.font-opensans { font-family: 'Open Sans', sans-serif; }
+.masonry-grid { column-count: 3; column-gap: 2rem; }
+.masonry-item { break-inside: avoid; margin-bottom: 2rem; }
+@media (max-width: 1024px) { .masonry-grid { column-count: 2; } }
+@media (max-width: 640px) { .masonry-grid { column-count: 1; } }
+.modal-overlay { backdrop-filter: blur(10px); }
+.fade-in { animation: fadeIn 0.6s ease-out forwards; opacity: 0; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.scale-hover { transition: transform 0.3s ease; }
+.scale-hover:hover { transform: scale(1.05); }
+.filter-active { background: linear-gradient(135deg, #00CFFF 0%, #0099CC 100%); color: white; }
+.project-overlay { background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.8) 100%); }
+.gallery-nav { backdrop-filter: blur(20px); background: rgba(0,0,0,0.3); }
+</style>
+</head>
+<body class="font-opensans bg-white">
+<nav class="fixed top-0 w-full bg-white bg-opacity-50 backdrop-blur-sm z-50 shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+        <a href="index.html">
+    <div class="flex flex-col items-center">
+      <img src="skyline_planners_and_builders-removebg-preview.png" alt="Logo" class="h-12 w-auto" />
+      <div class="text font-['Pacifico'] text-primary ">Skyline planners & builders</div>
+    </div>
+</a>
+
+<div class="hidden md:flex space-x-8">
+<a href="index.html" class="text-secondary hover:text-primary transition-colors duration-300 font-medium">Home</a>
+<a href="About-Us.html" class="text-secondary hover:text-primary transition-colors duration-300 font-medium">About</a>
+<a href="Our-Service-Offerrings.html" class="text-secondary hover:text-primary transition-colors duration-300 font-medium">Services</a>
+<a href="Our-Projects.html" class="text-primary hover:text-secondary transition-colors duration-300 font-medium">Projects</a>
+<a href="Contact.html" class="text-secondary hover:text-primary transition-colors duration-300 font-medium">Contact</a>
+</div>
+<a href="contruction-quotation.html" >
+<button class="bg-primary text-white px-6 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-all duration-300 ripple-effect whitespace-nowrap">Get Quote</button>
+</a>
+</div>
+</div>
+</nav>
+
+<section class="pt-24 pb-12 bg-gradient-to-br from-gray-50 to-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<h1 class="text-5xl md:text-6xl font-poppins font-bold text-secondary mb-6">Our Projects</h1>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto mb-12">Discover our portfolio of exceptional construction projects that showcase innovation, quality craftsmanship, and architectural excellence across various sectors.</p>
+</div>
+</section>
+
+<section class="py-8 bg-white sticky top-16 z-40 border-b border-gray-200">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-center">
+<div class="flex space-x-4 overflow-x-auto pb-2">
+<button class="filter-btn filter-active px-6 py-3 !rounded-button font-medium transition-all duration-300 whitespace-nowrap" data-filter="all">All Projects</button>
+<button class="filter-btn px-6 py-3 !rounded-button font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap" data-filter="residential">Residential</button>
+<button class="filter-btn px-6 py-3 !rounded-button font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap" data-filter="commercial">Commercial</button>
+<button class="filter-btn px-6 py-3 !rounded-button font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap" data-filter="industrial">Industrial</button>
+<button class="filter-btn px-6 py-3 !rounded-button font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap" data-filter="renovation">Renovation</button>
+<button class="filter-btn px-6 py-3 !rounded-button font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-300 whitespace-nowrap" data-filter="interior">Interior Design</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="py-16 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div id="projectsGrid" class="masonry-grid">
+<div class="masonry-item project-card fade-in scale-hover cursor-pointer" data-category="commercial" data-project="0">
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden group">
+<div class="relative h-80 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Modern%20glass%20office%20tower%20with%20contemporary%20architecture%20and%20steel%20framework%2C%20downtown%20commercial%20building%20with%20reflective%20facade%20and%20urban%20skyline%20background%2C%20professional%20architectural%20photography%20with%20dramatic%20lighting&width=400&height=600&seq=metro-tower&orientation=portrait" alt="Metropolitan Business Tower" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 project-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 right-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex items-center space-x-2 mb-2">
+<span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Commercial</span>
+<span class="text-sm">2024</span>
+</div>
+<h3 class="text-2xl font-poppins font-bold mb-2">Metropolitan Business Tower</h3>
+<p class="text-sm opacity-90">45-story premium office complex in downtown financial district</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="masonry-item project-card fade-in scale-hover cursor-pointer" data-category="residential" data-project="1">
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden group">
+<div class="relative h-64 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Luxury%20residential%20community%20with%20modern%20townhouses%20and%20manicured%20gardens%2C%20upscale%20family%20housing%20development%20with%20contemporary%20design%20and%20landscaped%20walkways%2C%20premium%20neighborhood%20architecture&width=400&height=400&seq=heritage-homes&orientation=squarish" alt="Heritage Homes Community" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 project-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 right-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex items-center space-x-2 mb-2">
+<span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Residential</span>
+<span class="text-sm">2023</span>
+</div>
+<h3 class="text-xl font-poppins font-bold mb-2">Heritage Homes Community</h3>
+<p class="text-sm opacity-90">150 luxury homes with premium amenities</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="masonry-item project-card fade-in scale-hover cursor-pointer" data-category="industrial" data-project="2">
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden group">
+<div class="relative h-96 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Large%20industrial%20manufacturing%20facility%20with%20steel%20structures%20and%20modern%20equipment%2C%20automotive%20production%20plant%20with%20clean%20architecture%20and%20efficient%20layout%2C%20industrial%20construction%20with%20concrete%20and%20metal%20framework&width=400&height=700&seq=auto-plant&orientation=portrait" alt="Advanced Manufacturing Hub" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 project-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 right-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex items-center space-x-2 mb-2">
+<span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Industrial</span>
+<span class="text-sm">2024</span>
+</div>
+<h3 class="text-2xl font-poppins font-bold mb-2">Advanced Manufacturing Hub</h3>
+<p class="text-sm opacity-90">500,000 sq ft automotive production facility</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="masonry-item project-card fade-in scale-hover cursor-pointer" data-category="commercial" data-project="3">
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden group">
+<div class="relative h-72 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Modern%20shopping%20center%20with%20contemporary%20glass%20facade%20and%20outdoor%20plaza%2C%20retail%20complex%20with%20pedestrian%20walkways%20and%20landscaped%20areas%2C%20commercial%20architecture%20with%20natural%20lighting%20and%20open%20design&width=400&height=500&seq=riverside-mall&orientation=portrait" alt="Riverside Shopping Plaza" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 project-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 right-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex items-center space-x-2 mb-2">
+<span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Commercial</span>
+<span class="text-sm">2023</span>
+</div>
+<h3 class="text-xl font-poppins font-bold mb-2">Riverside Shopping Plaza</h3>
+<p class="text-sm opacity-90">200,000 sq ft retail and entertainment destination</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="masonry-item project-card fade-in scale-hover cursor-pointer" data-category="renovation" data-project="4">
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden group">
+<div class="relative h-56 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Historic%20building%20renovation%20showing%20restored%20classical%20architecture%20with%20modern%20interior%20upgrades%2C%20heritage%20preservation%20project%20with%20contemporary%20amenities%2C%20adaptive%20reuse%20construction%20with%20original%20facade%20maintained&width=400&height=350&seq=historic-renovation&orientation=landscape" alt="Historic District Renovation" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 project-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 right-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex items-center space-x-2 mb-2">
+<span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Renovation</span>
+<span class="text-sm">2023</span>
+</div>
+<h3 class="text-xl font-poppins font-bold mb-2">Historic District Renovation</h3>
+<p class="text-sm opacity-90">Adaptive reuse of 1920s landmark building</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="masonry-item project-card fade-in scale-hover cursor-pointer" data-category="commercial" data-project="5">
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden group">
+<div class="relative h-88 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Sustainable%20green%20office%20building%20with%20solar%20panels%20and%20eco-friendly%20design%2C%20LEED%20certified%20corporate%20headquarters%20with%20living%20walls%20and%20energy%20efficient%20systems%2C%20environmentally%20conscious%20architecture&width=400&height=650&seq=green-tech&orientation=portrait" alt="Green Tech Campus" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 project-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 right-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex items-center space-x-2 mb-2">
+<span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Commercial</span>
+<span class="text-sm">2024</span>
+</div>
+<h3 class="text-2xl font-poppins font-bold mb-2">Green Tech Campus</h3>
+<p class="text-sm opacity-90">LEED Platinum certified sustainable office complex</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="masonry-item project-card fade-in scale-hover cursor-pointer" data-category="residential" data-project="6">
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden group">
+<div class="relative h-64 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Modern%20luxury%20condominiums%20with%20glass%20balconies%20and%20contemporary%20facade%2C%20high-rise%20residential%20tower%20with%20premium%20finishes%20and%20city%20views%2C%20upscale%20urban%20living%20development&width=400&height=400&seq=skyline-condos&orientation=squarish" alt="Skyline Condominiums" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 project-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 right-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex items-center space-x-2 mb-2">
+<span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Residential</span>
+<span class="text-sm">2024</span>
+</div>
+<h3 class="text-xl font-poppins font-bold mb-2">Skyline Condominiums</h3>
+<p class="text-sm opacity-90">32-story luxury residential tower</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="masonry-item project-card fade-in scale-hover cursor-pointer" data-category="interior" data-project="7">
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden group">
+<div class="relative h-72 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Luxury%20corporate%20office%20interior%20with%20modern%20furniture%20and%20glass%20partitions%2C%20executive%20workspace%20design%20with%20contemporary%20lighting%20and%20premium%20finishes%2C%20professional%20business%20environment%20with%20elegant%20decor&width=400&height=500&seq=exec-offices&orientation=portrait" alt="Executive Office Interiors" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 project-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 right-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex items-center space-x-2 mb-2">
+<span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Interior Design</span>
+<span class="text-sm">2024</span>
+</div>
+<h3 class="text-xl font-poppins font-bold mb-2">Executive Office Interiors</h3>
+<p class="text-sm opacity-90">Premium corporate workspace design</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="masonry-item project-card fade-in scale-hover cursor-pointer" data-category="industrial" data-project="8">
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden group">
+<div class="relative h-60 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Modern%20logistics%20warehouse%20with%20automated%20systems%20and%20efficient%20layout%2C%20distribution%20center%20with%20high%20ceilings%20and%20loading%20docks%2C%20industrial%20facility%20with%20clean%20architecture%20and%20organized%20storage&width=400&height=380&seq=logistics-center&orientation=landscape" alt="Logistics Distribution Center" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 project-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 right-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex items-center space-x-2 mb-2">
+<span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Industrial</span>
+<span class="text-sm">2023</span>
+</div>
+<h3 class="text-xl font-poppins font-bold mb-2">Logistics Distribution Center</h3>
+<p class="text-sm opacity-90">1.2 million sq ft automated warehouse facility</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="masonry-item project-card fade-in scale-hover cursor-pointer" data-category="renovation" data-project="9">
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden group">
+<div class="relative h-80 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Luxury%20residential%20kitchen%20and%20bathroom%20renovation%20with%20marble%20countertops%20and%20modern%20fixtures%2C%20high-end%20home%20remodeling%20with%20contemporary%20design%20and%20premium%20appliances%2C%20elegant%20interior%20transformation&width=400&height=600&seq=luxury-renovation&orientation=portrait" alt="Luxury Home Renovation" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 project-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 right-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex items-center space-x-2 mb-2">
+<span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Renovation</span>
+<span class="text-sm">2024</span>
+</div>
+<h3 class="text-2xl font-poppins font-bold mb-2">Luxury Home Renovation</h3>
+<p class="text-sm opacity-90">Complete transformation of 8,000 sq ft estate</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="masonry-item project-card fade-in scale-hover cursor-pointer" data-category="interior" data-project="10">
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden group">
+<div class="relative h-64 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Modern%20hotel%20lobby%20interior%20with%20elegant%20furniture%20and%20dramatic%20lighting%2C%20luxury%20hospitality%20design%20with%20marble%20floors%20and%20contemporary%20art%2C%20upscale%20reception%20area%20with%20sophisticated%20decor&width=400&height=400&seq=hotel-lobby&orientation=squarish" alt="Boutique Hotel Interiors" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 project-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 right-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex items-center space-x-2 mb-2">
+<span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Interior Design</span>
+<span class="text-sm">2023</span>
+</div>
+<h3 class="text-xl font-poppins font-bold mb-2">Boutique Hotel Interiors</h3>
+<p class="text-sm opacity-90">120-room luxury hospitality design</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="masonry-item project-card fade-in scale-hover cursor-pointer" data-category="residential" data-project="11">
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden group">
+<div class="relative h-72 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Modern%20suburban%20residential%20development%20with%20single-family%20homes%20and%20tree-lined%20streets%2C%20family-friendly%20neighborhood%20with%20contemporary%20architecture%20and%20landscaped%20yards%2C%20planned%20community%20with%20parks%20and%20amenities&width=400&height=500&seq=suburban-dev&orientation=portrait" alt="Meadowbrook Estates" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 project-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-6 left-6 right-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex items-center space-x-2 mb-2">
+<span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Residential</span>
+<span class="text-sm">2023</span>
+</div>
+<h3 class="text-xl font-poppins font-bold mb-2">Meadowbrook Estates</h3>
+<p class="text-sm opacity-90">Master-planned community with 200 homes</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="bg-black text-white py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div>
+<a href="index.html">
+    <div class="flex flex-col items-center">
+      <img src="skyline_planners_and_builders-removebg-preview.png" alt="Logo" class="h-12 w-auto" />
+      <div class="text font-['Pacifico'] text-primary ">Skyline planners & builders</div>
+    </div>
+</a><p class="text-gray-400 mb-6">Building tomorrow's skyline with precision, quality, and innovation. Your trusted construction partner for over 25 years.</p>
+<div class="flex space-x-4">
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-facebook-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-twitter-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-linkedin-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-instagram-fill"></i>
+</a>
+</div>
+</div>
+<div>
+<h3 class="text-lg font-poppins font-semibold mb-4">Services</h3>
+<ul class="space-y-2">
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Residential Construction</a></li>
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Commercial Construction</a></li>
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Industrial Construction</a></li>
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Renovation Services</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-poppins font-semibold mb-4">Company</h3>
+<ul class="space-y-2">
+<li><a href="About-Us.html" class="text-gray-400 hover:text-primary transition-colors duration-300">About Us</a></li>
+<li><a href="About-Us.html#founders" class="text-gray-400 hover:text-primary transition-colors duration-300">Our Co-founders</a></li>
+<li><a href="About-Us.html#timeline" class="text-gray-400 hover:text-primary transition-colors duration-300">Our Journey</a></li>
+<li><a href="About-Us.html#trust" class="text-gray-400 hover:text-primary transition-colors duration-300">Clients & Trust</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-poppins font-semibold mb-4">Contact Info</h3>
+<div class="space-y-3">
+<div class="flex items-center space-x-3">
+<i class="ri-map-pin-line text-primary"></i>
+<span class="text-gray-400 text-sm">Anjuman Street, Corporation Bank, Guntakal, 515801</span>
+</div>
+<div class="flex items-center space-x-3">
+<i class="ri-phone-line text-primary"></i>
+<a href="tel:+916300115501" class="text-gray-400 text-sm hover:text-primary transition-colors duration-300">+1 (630) 011-5501</a>
+</div>
+<div class="flex items-center space-x-3">
+<i class="ri-mail-line text-primary"></i>
+<a href="mailto:info@SkylinePlanners&Builders.com" class="text-gray-400 text-sm hover:text-primary transition-colors duration-300">info@SkylinePlanners&Builders.com</a>
+</div>  
+<!-- <span class="text-gray-400 text-sm">info@SkylinePlanners&Builders.com</span> -->
+</div>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-800 mt-8 pt-8 text-center">
+<p class="text-gray-400">&copy; 2025 Skyline Planners & Builders. All rights reserved. | Privacy Policy | Terms of Service</p>
+</div>
+</div>
+</footer>
+
+<div id="projectModal" class="fixed inset-0 bg-black bg-opacity-90 modal-overlay z-50 hidden">
+<div class="flex items-center justify-center min-h-screen p-4">
+<div class="bg-white rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+<div class="relative">
+<button id="closeModal" class="absolute top-6 right-6 w-12 h-12 flex items-center justify-center bg-white bg-opacity-20 rounded-full text-white hover:bg-opacity-30 transition-all duration-300 z-10">
+<i class="ri-close-line text-2xl"></i>
+</button>
+<div class="relative h-96 overflow-hidden">
+<img id="modalImage" src="" alt="" class="w-full h-full object-cover object-top">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute bottom-8 left-8 right-8 text-white">
+<div class="flex items-center space-x-4 mb-4">
+<span id="modalCategory" class="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium"></span>
+<span id="modalYear" class="text-lg font-medium"></span>
+</div>
+<h2 id="modalTitle" class="text-4xl font-poppins font-bold mb-4"></h2>
+<p id="modalDescription" class="text-xl opacity-90"></p>
+</div>
+</div>
+<div class="p-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<h3 class="text-2xl font-poppins font-bold text-secondary mb-6">Project Details</h3>
+<div class="space-y-4">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 flex items-center justify-center bg-primary bg-opacity-10 rounded-lg">
+<i class="ri-user-line text-primary text-xl"></i>
+</div>
+<div>
+<div class="font-semibold text-secondary">Client</div>
+<div id="modalClient" class="text-gray-600"></div>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 flex items-center justify-center bg-primary bg-opacity-10 rounded-lg">
+<i class="ri-calendar-line text-primary text-xl"></i>
+</div>
+<div>
+<div class="font-semibold text-secondary">Timeline</div>
+<div id="modalTimeline" class="text-gray-600"></div>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 flex items-center justify-center bg-primary bg-opacity-10 rounded-lg">
+<i class="ri-map-pin-line text-primary text-xl"></i>
+</div>
+<div>
+<div class="font-semibold text-secondary">Location</div>
+<div id="modalLocation" class="text-gray-600"></div>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 flex items-center justify-center bg-primary bg-opacity-10 rounded-lg">
+<i class="ri-ruler-line text-primary text-xl"></i>
+</div>
+<div>
+<div class="font-semibold text-secondary">Size</div>
+<div id="modalSize" class="text-gray-600"></div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h3 class="text-2xl font-poppins font-bold text-secondary mb-6">Key Features</h3>
+<div id="modalFeatures" class="space-y-3"></div>
+<h3 class="text-2xl font-poppins font-bold text-secondary mb-6 mt-8">Technologies Used</h3>
+<div id="modalTechnologies" class="flex flex-wrap gap-2"></div>
+</div>
+</div>
+<div class="mt-12">
+<h3 class="text-2xl font-poppins font-bold text-secondary mb-6">Project Gallery</h3>
+<div id="modalGallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+</div>
+</div>
+</div>
+<div class="gallery-nav absolute left-6 top-1/2 transform -translate-y-1/2">
+<button id="prevProject" class="w-12 h-12 flex items-center justify-center rounded-full text-white hover:bg-white hover:bg-opacity-20 transition-all duration-300">
+<i class="ri-arrow-left-line text-2xl"></i>
+</button>
+</div>
+<div class="gallery-nav absolute right-6 top-1/2 transform -translate-y-1/2">
+<button id="nextProject" class="w-12 h-12 flex items-center justify-center rounded-full text-white hover:bg-white hover:bg-opacity-20 transition-all duration-300">
+<i class="ri-arrow-right-line text-2xl"></i>
+</button>
+</div>
+</div>
+</div>
+
+<section class="py-20 bg-gradient-to-br from-primary to-blue-600">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<h2 class="text-4xl md:text-5xl font-poppins font-bold text-white mb-8">Ready to Start Your Project?</h2>
+<p class="text-xl text-white opacity-90 mb-12 max-w-3xl mx-auto">Let's discuss how we can bring your vision to life with our expertise and commitment to excellence.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-white text-primary px-8 py-4 !rounded-button font-semibold text-lg hover:bg-opacity-90 transition-all duration-300 whitespace-nowrap">Get Free Consultation</button>
+<button class="border-2 border-white text-white px-8 py-4 !rounded-button font-semibold text-lg hover:bg-white hover:text-primary transition-all duration-300 whitespace-nowrap">View More Projects</button>
+</div>
+</div>
+</section>
+
+
+<!-- <footer class="bg-black text-white py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div>
+<div class="text-3xl font-['Pacifico'] text-primary mb-4">logo</div>
+<p class="text-gray-400 mb-6">Building tomorrow's skyline with precision, quality, and innovation. Your trusted construction partner for over 25 years.</p>
+<div class="flex space-x-4">
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-facebook-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-twitter-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-linkedin-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-instagram-fill"></i>
+</a>
+</div>
+</div>
+<div>
+<h3 class="text-lg font-poppins font-semibold mb-4">Services</h3>
+<ul class="space-y-2">
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Residential Construction</a></li>
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Commercial Construction</a></li>
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Industrial Construction</a></li>
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Renovation Services</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-poppins font-semibold mb-4">Company</h3>
+<ul class="space-y-2">
+<li><a href="About-Us.html" class="text-gray-400 hover:text-primary transition-colors duration-300">About Us</a></li>
+<li><a href="About-Us.html#founders" class="text-gray-400 hover:text-primary transition-colors duration-300">Our Co-founders</a></li>
+<li><a href="About-Us.html#timeline" class="text-gray-400 hover:text-primary transition-colors duration-300">Our Journey</a></li>
+<li><a href="About-Us.html#trust" class="text-gray-400 hover:text-primary transition-colors duration-300">Clients & Trust</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-poppins font-semibold mb-4">Contact Info</h3>
+<div class="space-y-3">
+<div class="flex items-center space-x-3">
+<i class="ri-map-pin-line text-primary"></i>
+<span class="text-gray-400 text-sm">1234 Construction Avenue, Metropolitan City</span>
+</div>
+<div class="flex items-center space-x-3">
+<i class="ri-phone-line text-primary"></i>
+<span class="text-gray-400 text-sm">+1 (555) 123-4567</span>
+</div>
+<div class="flex items-center space-x-3">
+<i class="ri-mail-line text-primary"></i>
+<span class="text-gray-400 text-sm">info@SkylinePlanners&Builders.com</span>
+</div>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-800 mt-8 pt-8 text-center">
+<p class="text-gray-400">&copy; 2025 Skyline Planners & Builders. All rights reserved. | Privacy Policy | Terms of Service</p>
+</div>
+</div>
+</footer> -->
+
+<script id="filter-functionality">
+document.addEventListener('DOMContentLoaded', function() {
+const filterBtns = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+
+filterBtns.forEach(btn => {
+btn.addEventListener('click', function() {
+const filter = this.getAttribute('data-filter');
+filterBtns.forEach(b => {
+b.classList.remove('filter-active');
+b.classList.add('bg-gray-100', 'text-gray-700', 'hover:bg-gray-200');
+});
+this.classList.add('filter-active');
+this.classList.remove('bg-gray-100', 'text-gray-700', 'hover:bg-gray-200');
+
+projectCards.forEach(card => {
+const category = card.getAttribute('data-category');
+if (filter === 'all' || category === filter) {
+card.style.display = 'block';
+card.style.animation = 'fadeIn 0.6s ease-out forwards';
+} else {
+card.style.display = 'none';
+}
+});
+});
+});
+});
+</script>
+
+<script id="modal-functionality">
+document.addEventListener('DOMContentLoaded', function() {
+const projectCards = document.querySelectorAll('.project-card');
+const modal = document.getElementById('projectModal');
+const closeModal = document.getElementById('closeModal');
+const prevBtn = document.getElementById('prevProject');
+const nextBtn = document.getElementById('nextProject');
+
+const projectData = [
+{
+title: 'Metropolitan Business Tower',
+category: 'Commercial',
+year: '2024',
+client: 'Metropolitan Development Corp',
+timeline: '36 months',
+location: 'Downtown Financial District',
+size: '1.2 million sq ft',
+description: '45-story premium office complex featuring state-of-the-art amenities and sustainable design elements',
+features: ['LEED Gold Certification', 'Smart Building Technology', 'Sky Gardens on Multiple Floors', 'Underground Parking for 800 Vehicles', 'Premium Retail Space'],
+technologies: ['Steel Frame Construction', 'Glass Curtain Wall', 'Smart HVAC Systems', 'LED Lighting', 'Rainwater Harvesting']
+},
+{
+title: 'Heritage Homes Community',
+category: 'Residential',
+year: '2023',
+client: 'Heritage Living LLC',
+timeline: '24 months',
+location: 'Suburban Heritage District',
+size: '150 homes',
+description: 'Luxury residential community featuring modern amenities and traditional architectural elements',
+features: ['Gated Community', 'Community Center & Pool', 'Walking Trails', 'Premium Landscaping', 'Smart Home Technology'],
+technologies: ['Energy Efficient Construction', 'Smart Home Systems', 'Sustainable Materials', 'Solar Panel Ready', 'High-Speed Fiber']
+},
+{
+title: 'Advanced Manufacturing Hub',
+category: 'Industrial',
+year: '2024',
+client: 'Advanced Industries Inc',
+timeline: '18 months',
+location: 'Industrial Park East',
+size: '500,000 sq ft',
+description: 'State-of-the-art automotive production facility with automated systems and clean room environments',
+features: ['Automated Production Lines', 'Clean Room Facilities', 'Quality Control Labs', 'Employee Training Center', 'Waste Management Systems'],
+technologies: ['Pre-engineered Steel', 'Automated Systems', 'Clean Room Technology', 'Energy Recovery Systems', 'Advanced Security']
+},
+{
+title: 'Riverside Shopping Plaza',
+category: 'Commercial',
+year: '2023',
+client: 'Riverside Retail Group',
+timeline: '30 months',
+location: 'Riverside Entertainment District',
+size: '200,000 sq ft',
+description: 'Modern retail and entertainment destination with outdoor plaza and dining areas',
+features: ['Outdoor Plaza', 'Entertainment Venues', 'Dining Terraces', 'Ample Parking', 'Public Art Installations'],
+technologies: ['Mixed-Use Design', 'Sustainable Materials', 'Smart Lighting', 'Water Features', 'Acoustic Design']
+},
+{
+title: 'Historic District Renovation',
+category: 'Renovation',
+year: '2023',
+client: 'Historic Preservation Society',
+timeline: '15 months',
+location: 'Historic Downtown',
+size: '50,000 sq ft',
+description: 'Careful restoration of 1920s landmark building while adding modern amenities and accessibility',
+features: ['Historic Facade Preservation', 'Modern Interior Systems', 'ADA Compliance', 'Original Architectural Details', 'Energy Efficiency Upgrades'],
+technologies: ['Historic Restoration', 'Modern HVAC', 'Accessibility Features', 'Energy Efficient Windows', 'Structural Reinforcement']
+},
+{
+title: 'Green Tech Campus',
+category: 'Commercial',
+year: '2024',
+client: 'GreenTech Solutions',
+timeline: '42 months',
+location: 'Tech Innovation District',
+size: '800,000 sq ft',
+description: 'LEED Platinum certified sustainable office complex with innovative green technologies',
+features: ['Living Walls', 'Solar Panel Array', 'Rainwater Collection', 'Natural Ventilation', 'Employee Wellness Centers'],
+technologies: ['Solar Power Systems', 'Green Roof Technology', 'Smart Building Controls', 'Geothermal Heating', 'Recycled Materials']
+},
+{
+title: 'Skyline Condominiums',
+category: 'Residential',
+year: '2024',
+client: 'Skyline Development',
+timeline: '30 months',
+location: 'Urban Core District',
+size: '32 floors',
+description: '32-story luxury residential tower with panoramic city views and premium amenities',
+features: ['Panoramic City Views', 'Rooftop Pool & Deck', 'Fitness Center', 'Concierge Services', 'Underground Parking'],
+technologies: ['High-Speed Elevators', 'Smart Home Integration', 'Sound Insulation', 'Energy Efficient Systems', 'Security Technology']
+},
+{
+title: 'Executive Office Interiors',
+category: 'Interior Design',
+year: '2024',
+client: 'Executive Business Center',
+timeline: '8 months',
+location: 'Corporate Plaza',
+size: '75,000 sq ft',
+description: 'Premium corporate workspace design featuring flexible layouts and cutting-edge technology',
+features: ['Flexible Workspaces', 'Executive Conference Rooms', 'Collaboration Areas', 'Wellness Spaces', 'Technology Integration'],
+technologies: ['Smart Glass Partitions', 'Advanced AV Systems', 'Wireless Charging', 'Air Purification', 'Biometric Access']
+},
+{
+title: 'Logistics Distribution Center',
+category: 'Industrial',
+year: '2023',
+client: 'Global Logistics Corp',
+timeline: '20 months',
+location: 'Transportation Hub',
+size: '1.2 million sq ft',
+description: 'Automated warehouse facility with advanced sorting and distribution systems',
+features: ['Automated Sorting Systems', 'Climate Controlled Storage', 'Loading Dock Facilities', 'Office Complex', 'Employee Amenities'],
+technologies: ['Warehouse Automation', 'RFID Tracking', 'Climate Control', 'LED Lighting', 'Solar Power']
+},
+{
+title: 'Luxury Home Renovation',
+category: 'Renovation',
+year: '2024',
+client: 'Private Residence',
+timeline: '12 months',
+location: 'Exclusive Estates',
+size: '8,000 sq ft',
+description: 'Complete transformation of luxury estate with modern amenities and classic elegance',
+features: ['Gourmet Kitchen', 'Master Suite Expansion', 'Home Theater', 'Wine Cellar', 'Outdoor Living Spaces'],
+technologies: ['Smart Home Automation', 'Radiant Floor Heating', 'Custom Millwork', 'High-End Appliances', 'Security Systems']
+},
+{
+title: 'Boutique Hotel Interiors',
+category: 'Interior Design',
+year: '2023',
+client: 'Boutique Hospitality Group',
+timeline: '10 months',
+location: 'Historic Arts District',
+size: '120 rooms',
+description: '120-room luxury hospitality design blending modern comfort with local cultural elements',
+features: ['Unique Room Designs', 'Rooftop Restaurant', 'Spa & Wellness Center', 'Event Spaces', 'Art Gallery'],
+technologies: ['Hotel Management Systems', 'Custom Lighting Design', 'Acoustic Solutions', 'Sustainable Materials', 'Guest Technology']
+},
+{
+title: 'Meadowbrook Estates',
+category: 'Residential',
+year: '2023',
+client: 'Meadowbrook Development',
+timeline: '36 months',
+location: 'Suburban Meadowbrook',
+size: '200 homes',
+description: 'Master-planned community with parks, trails, and family-friendly amenities',
+features: ['Community Parks', 'Walking Trails', 'Playground Areas', 'Community Center', 'Retail Village'],
+technologies: ['Sustainable Site Planning', 'Stormwater Management', 'Fiber Optic Infrastructure', 'Energy Efficient Homes', 'Smart Irrigation']
+}
+];
+
+let currentProject = 0;
+
+function openModal(projectIndex) {
+const project = projectData[projectIndex];
+currentProject = projectIndex;
+
+document.getElementById('modalImage').src = document.querySelectorAll('.project-card')[projectIndex].querySelector('img').src;
+document.getElementById('modalTitle').textContent = project.title;
+document.getElementById('modalCategory').textContent = project.category;
+document.getElementById('modalYear').textContent = project.year;
+document.getElementById('modalDescription').textContent = project.description;
+document.getElementById('modalClient').textContent = project.client;
+document.getElementById('modalTimeline').textContent = project.timeline;
+document.getElementById('modalLocation').textContent = project.location;
+document.getElementById('modalSize').textContent = project.size;
+
+const featuresContainer = document.getElementById('modalFeatures');
+featuresContainer.innerHTML = '';
+project.features.forEach(feature => {
+const featureDiv = document.createElement('div');
+featureDiv.className = 'flex items-center space-x-3';
+featureDiv.innerHTML = `
+<div class="w-2 h-2 bg-primary rounded-full"></div>
+<span class="text-gray-600">${feature}</span>
+`;
+featuresContainer.appendChild(featureDiv);
+});
+
+const techContainer = document.getElementById('modalTechnologies');
+techContainer.innerHTML = '';
+project.technologies.forEach(tech => {
+const techSpan = document.createElement('span');
+techSpan.className = 'px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm';
+techSpan.textContent = tech;
+techContainer.appendChild(techSpan);
+});
+
+const galleryContainer = document.getElementById('modalGallery');
+galleryContainer.innerHTML = '';
+for (let i = 1; i <= 6; i++) {
+const imgDiv = document.createElement('div');
+imgDiv.className = 'aspect-video bg-gray-200 rounded-lg overflow-hidden';
+imgDiv.innerHTML = `<img src="${document.querySelectorAll('.project-card')[projectIndex].querySelector('img').src}" alt="Gallery ${i}" class="w-full h-full object-cover">`;
+galleryContainer.appendChild(imgDiv);
+}
+
+modal.classList.remove('hidden');
+document.body.style.overflow = 'hidden';
+}
+
+function closeModalFunc() {
+modal.classList.add('hidden');
+document.body.style.overflow = 'auto';
+}
+
+function nextProject() {
+currentProject = (currentProject + 1) % projectData.length;
+openModal(currentProject);
+}
+
+function prevProject() {
+currentProject = (currentProject - 1 + projectData.length) % projectData.length;
+openModal(currentProject);
+}
+
+projectCards.forEach((card, index) => {
+card.addEventListener('click', () => openModal(index));
+});
+
+closeModal.addEventListener('click', closeModalFunc);
+nextBtn.addEventListener('click', nextProject);
+prevBtn.addEventListener('click', prevProject);
+
+modal.addEventListener('click', function(e) {
+if (e.target === modal) {
+closeModalFunc();
+}
+});
+
+document.addEventListener('keydown', function(e) {
+if (modal.classList.contains('hidden')) return;
+if (e.key === 'Escape') closeModalFunc();
+if (e.key === 'ArrowRight') nextProject();
+if (e.key === 'ArrowLeft') prevProject();
+});
+});
+</script>
+
+<script id="scroll-animations">
+document.addEventListener('DOMContentLoaded', function() {
+const observerOptions = {
+threshold: 0.1,
+rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.style.animationDelay = Math.random() * 0.3 + 's';
+entry.target.classList.add('fade-in');
+observer.unobserve(entry.target);
+}
+});
+}, observerOptions);
+
+document.querySelectorAll('.project-card').forEach(card => {
+observer.observe(card);
+});
+});
+</script>
+
+</body>
+</html>

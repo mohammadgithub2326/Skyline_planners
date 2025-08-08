@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Testimonials - Premier Construction Services</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#00CFFF',secondary:'#2D3748'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+.font-poppins { font-family: 'Poppins', sans-serif; }
+.font-opensans { font-family: 'Open Sans', sans-serif; }
+.video-container { position: relative; width: 100%; height: 0; padding-bottom: 56.25%; overflow: hidden; border-radius: 16px; }
+.video-container video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.star-rating { display: flex; gap: 4px; }
+.star { color: #e5e7eb; font-size: 20px; transition: all 0.3s ease; cursor: pointer; }
+.star.filled { color: #00CFFF; transform: scale(1.1); }
+.star-animation { animation: starFill 0.5s ease-in-out forwards; }
+@keyframes starFill { 0% { transform: scale(1) rotate(0deg); color: #e5e7eb; } 50% { transform: scale(1.3) rotate(180deg); color: #00CFFF; } 100% { transform: scale(1.1) rotate(360deg); color: #00CFFF; } }
+.testimonial-card { background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.9) 100%); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3); transition: all 0.5s ease; }
+.testimonial-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.15); }
+.carousel-container { position: relative; overflow: hidden; }
+.carousel-track { display: flex; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.carousel-slide { min-width: 100%; padding: 0 16px; }
+.carousel-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; background: rgba(255,255,255,0.9); border: none; border-radius: 50%; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.carousel-nav:hover { background: #00CFFF; color: white; transform: translateY(-50%) scale(1.1); }
+.carousel-nav.prev { left: 24px; }
+.carousel-nav.next { right: 24px; }
+.carousel-dots { display: flex; justify-content: center; gap: 12px; margin-top: 32px; }
+.carousel-dot { width: 12px; height: 12px; border-radius: 50%; background: #e5e7eb; cursor: pointer; transition: all 0.3s ease; }
+.carousel-dot.active { background: #00CFFF; transform: scale(1.2); }
+.video-controls { position: absolute; bottom: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.7); padding: 12px 16px; border-radius: 8px; opacity: 0; transition: opacity 0.3s ease; }
+.video-container:hover .video-controls { opacity: 1; }
+.control-btn { background: none; border: none; color: white; font-size: 18px; cursor: pointer; padding: 4px; border-radius: 4px; transition: background 0.3s ease; }
+.control-btn:hover { background: rgba(255,255,255,0.2); }
+.play-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,207,255,0.9); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; opacity: 0.8; }
+.play-overlay:hover { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+.background-gradient { position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.1; transition: all 1s ease; pointer-events: none; }
+.bg-gradient-1 { background: linear-gradient(135deg, #00CFFF 0%, #2D3748 100%); }
+.bg-gradient-2 { background: linear-gradient(135deg, #2D3748 0%, #00CFFF 100%); }
+.bg-gradient-3 { background: linear-gradient(135deg, #00CFFF 0%, #4F46E5 100%); }
+.bg-gradient-4 { background: linear-gradient(135deg, #10B981 0%, #00CFFF 100%); }
+.bg-gradient-5 { background: linear-gradient(135deg, #F59E0B 0%, #2D3748 100%); }
+@media (max-width: 1024px) {
+.carousel-slide { min-width: 50%; }
+}
+@media (max-width: 768px) {
+.carousel-slide { min-width: 100%; }
+.carousel-nav { width: 40px; height: 40px; }
+.carousel-nav.prev { left: 16px; }
+.carousel-nav.next { right: 16px; }
+}
+</style>
+</head>
+<body class="font-opensans">
+<nav class="fixed top-0 w-full bg-white bg-opacity-50 backdrop-blur-sm z-50 shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+        <a href="index.html">
+    <div class="flex flex-col items-center">
+      <img src="skyline_planners_and_builders-removebg-preview.png" alt="Logo" class="h-12 w-auto" />
+      <div class="text font-['Pacifico'] text-primary ">Skyline planners & builders</div>
+    </div>
+</a>
+
+<div class="hidden md:flex space-x-8">
+<a href="index.html" class="text-primary hover:text-secondary transition-colors duration-300 font-medium">Home</a>
+<a href="About-Us.html" class="text-secondary hover:text-primary transition-colors duration-300 font-medium">About</a>
+<a href="Our-Service-Offerrings.html" class="text-secondary hover:text-primary transition-colors duration-300 font-medium">Services</a>
+<a href="Our-Projects.html" class="text-secondary hover:text-primary transition-colors duration-300 font-medium">Projects</a>
+<a href="Contact.html" class="text-secondary hover:text-primary transition-colors duration-300 font-medium">Contact</a>
+</div>
+<a href="contruction-quotation.html" >
+<button class="bg-primary text-white px-6 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-all duration-300 ripple-effect whitespace-nowrap">Get Quote</button>
+</a>
+</div>
+</div>
+</nav>
+
+<section id="testimonials" class="relative py-32 bg-gray-50 overflow-hidden">
+<div class="background-gradient bg-gradient-1" id="backgroundGradient"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="text-center mb-20">
+<h2 class="text-4xl md:text-5xl font-poppins font-bold text-secondary mb-6">What Our Clients Say</h2>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">Hear directly from our satisfied clients about their construction experience and the quality of our work.</p>
+</div>
+
+<div class="carousel-container relative">
+<div class="carousel-track" id="carouselTrack">
+<div class="carousel-slide">
+<div class="testimonial-card rounded-2xl p-8 mx-4 shadow-lg">
+<div class="video-container mb-6">
+<video poster="https://readdy.ai/api/search-image?query=Professional%20businessman%20in%20construction%20hard%20hat%20standing%20in%20front%20of%20modern%20office%20building%20construction%20site%2C%20confident%20smile%20and%20crossed%20arms%2C%20corporate%20executive%20testimonial%20style%20portrait&width=640&height=360&seq=client1&orientation=landscape" preload="metadata">
+<source src="https://www.youtube.com/embed/yqDZd7zhd50?si=Jvg0xvM_icxD5DIh" type="video/mp4">
+</video>
+<div class="play-overlay" onclick="playVideo(this)">
+<i class="ri-play-fill text-white text-3xl ml-1"></i>
+</div>
+<div class="video-controls">
+<div class="flex items-center gap-3">
+<button class="control-btn" onclick="togglePlay(this)">
+<i class="ri-play-fill"></i>
+</button>
+<button class="control-btn" onclick="toggleMute(this)">
+<i class="ri-volume-up-fill"></i>
+</button>
+</div>
+<button class="control-btn" onclick="toggleFullscreen(this)">
+<i class="ri-fullscreen-line"></i>
+</button>
+</div>
+</div>
+<div class="star-rating mb-4" data-rating="5">
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+</div>
+<blockquote class="text-gray-700 text-lg mb-6 leading-relaxed italic">
+"The team at Construction Pro exceeded all our expectations. Their attention to detail and commitment to quality is unmatched. Our new corporate headquarters is absolutely stunning and was delivered on time and within budget."
+</blockquote>
+<div class="flex items-center">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+<span class="text-white font-semibold text-lg">MJ</span>
+</div>
+<div>
+<div class="font-poppins font-semibold text-secondary text-lg">Michael Johnson</div>
+<div class="text-gray-500">CEO, TechCorp Industries</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="carousel-slide">
+<div class="testimonial-card rounded-2xl p-8 mx-4 shadow-lg">
+<div class="video-container mb-6">
+<video poster="https://readdy.ai/api/search-image?query=Professional%20businesswoman%20architect%20in%20elegant%20suit%20standing%20in%20modern%20residential%20development%2C%20confident%20professional%20portrait%20with%20luxury%20homes%20in%20background%2C%20satisfied%20client%20testimonial%20style&width=640&height=360&seq=client2&orientation=landscape" preload="metadata">
+<source src="https://www.youtube.com/embed/yqDZd7zhd50?si=Jvg0xvM_icxD5DIh" type="video/mp4">
+</video>
+<div class="play-overlay" onclick="playVideo(this)">
+<i class="ri-play-fill text-white text-3xl ml-1"></i>
+</div>
+<div class="video-controls">
+<div class="flex items-center gap-3">
+<button class="control-btn" onclick="togglePlay(this)">
+<i class="ri-play-fill"></i>
+</button>
+<button class="control-btn" onclick="toggleMute(this)">
+<i class="ri-volume-up-fill"></i>
+</button>
+</div>
+<button class="control-btn" onclick="toggleFullscreen(this)">
+<i class="ri-fullscreen-line"></i>
+</button>
+</div>
+</div>
+<div class="star-rating mb-4" data-rating="5">
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+</div>
+<blockquote class="text-gray-700 text-lg mb-6 leading-relaxed italic">
+"Working with this construction team was an absolute pleasure. They transformed our vision into reality with incredible precision. The Heritage Homes project showcases their expertise in luxury residential development."
+</blockquote>
+<div class="flex items-center">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+<span class="text-white font-semibold text-lg">SR</span>
+</div>
+<div>
+<div class="font-poppins font-semibold text-secondary text-lg">Sarah Rodriguez</div>
+<div class="text-gray-500">Director, Premium Properties</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="carousel-slide">
+<div class="testimonial-card rounded-2xl p-8 mx-4 shadow-lg">
+<div class="video-container mb-6">
+<video poster="https://readdy.ai/api/search-image?query=Professional%20middle-aged%20businessman%20in%20construction%20safety%20vest%20and%20hard%20hat%20standing%20in%20front%20of%20large%20industrial%20facility%2C%20satisfied%20client%20testimonial%20portrait%20with%20manufacturing%20plant%20background&width=640&height=360&seq=client3&orientation=landscape" preload="metadata">
+<source src="https://www.youtube.com/embed/yqDZd7zhd50?si=Jvg0xvM_icxD5DIh" type="video/mp4">
+</video>
+<div class="play-overlay" onclick="playVideo(this)">
+<i class="ri-play-fill text-white text-3xl ml-1"></i>
+</div>
+<div class="video-controls">
+<div class="flex items-center gap-3">
+<button class="control-btn" onclick="togglePlay(this)">
+<i class="ri-play-fill"></i>
+</button>
+<button class="control-btn" onclick="toggleMute(this)">
+<i class="ri-volume-up-fill"></i>
+</button>
+</div>
+<button class="control-btn" onclick="toggleFullscreen(this)">
+<i class="ri-fullscreen-line"></i>
+</button>
+</div>
+</div>
+<div class="star-rating mb-4" data-rating="5">
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+</div>
+<blockquote class="text-gray-700 text-lg mb-6 leading-relaxed italic">
+"The industrial facility they built for us is exceptional. Their project management skills and ability to handle complex construction challenges impressed our entire board. Highly recommended for large-scale projects."
+</blockquote>
+<div class="flex items-center">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+<span class="text-white font-semibold text-lg">DT</span>
+</div>
+<div>
+<div class="font-poppins font-semibold text-secondary text-lg">David Thompson</div>
+<div class="text-gray-500">Operations Manager, Manufacturing Solutions</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="carousel-slide">
+<div class="testimonial-card rounded-2xl p-8 mx-4 shadow-lg">
+<div class="video-container mb-6">
+<video poster="https://readdy.ai/api/search-image?query=Professional%20businesswoman%20in%20elegant%20business%20attire%20standing%20in%20front%20of%20modern%20shopping%20mall%20entrance%2C%20confident%20smile%20and%20professional%20demeanor%2C%20retail%20development%20client%20testimonial%20portrait&width=640&height=360&seq=client4&orientation=landscape" preload="metadata">
+<source src="#" type="video/mp4">
+</video>
+<div class="play-overlay" onclick="playVideo(this)">
+<i class="ri-play-fill text-white text-3xl ml-1"></i>
+</div>
+<div class="video-controls">
+<div class="flex items-center gap-3">
+<button class="control-btn" onclick="togglePlay(this)">
+<i class="ri-play-fill"></i>
+</button>
+<button class="control-btn" onclick="toggleMute(this)">
+<i class="ri-volume-up-fill"></i>
+</button>
+</div>
+<button class="control-btn" onclick="toggleFullscreen(this)">
+<i class="ri-fullscreen-line"></i>
+</button>
+</div>
+</div>
+<div class="star-rating mb-4" data-rating="4.5">
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-half-fill star"></i>
+</div>
+<blockquote class="text-gray-700 text-lg mb-6 leading-relaxed italic">
+"The Riverside Shopping Complex project was completed flawlessly. Their team's professionalism and innovative approach to retail construction made this one of the most successful developments in our portfolio."
+</blockquote>
+<div class="flex items-center">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+<span class="text-white font-semibold text-lg">EW</span>
+</div>
+<div>
+<div class="font-poppins font-semibold text-secondary text-lg">Emily Wilson</div>
+<div class="text-gray-500">VP Development, Retail Ventures</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="carousel-slide">
+<div class="testimonial-card rounded-2xl p-8 mx-4 shadow-lg">
+<div class="video-container mb-6">
+<video poster="https://readdy.ai/api/search-image?query=Professional%20businessman%20architect%20in%20suit%20standing%20in%20front%20of%20sustainable%20green%20office%20building%20with%20solar%20panels%2C%20confident%20executive%20portrait%20for%20eco-friendly%20construction%20testimonial&width=640&height=360&seq=client5&orientation=landscape" preload="metadata">
+<source src="#" type="video/mp4">
+</video>
+<div class="play-overlay" onclick="playVideo(this)">
+<i class="ri-play-fill text-white text-3xl ml-1"></i>
+</div>
+<div class="video-controls">
+<div class="flex items-center gap-3">
+<button class="control-btn" onclick="togglePlay(this)">
+<i class="ri-play-fill"></i>
+</button>
+<button class="control-btn" onclick="toggleMute(this)">
+<i class="ri-volume-up-fill"></i>
+</button>
+</div>
+<button class="control-btn" onclick="toggleFullscreen(this)">
+<i class="ri-fullscreen-line"></i>
+</button>
+</div>
+</div>
+<div class="star-rating mb-4" data-rating="5">
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+<i class="ri-star-fill star"></i>
+</div>
+<blockquote class="text-gray-700 text-lg mb-6 leading-relaxed italic">
+"Their expertise in sustainable construction is remarkable. The Green Tech Campus achieved LEED certification thanks to their innovative approach and commitment to environmental responsibility. Outstanding work!"
+</blockquote>
+<div class="flex items-center">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+<span class="text-white font-semibold text-lg">RC</span>
+</div>
+<div>
+<div class="font-poppins font-semibold text-secondary text-lg">Robert Chen</div>
+<div class="text-gray-500">Sustainability Director, GreenTech Corp</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<button class="carousel-nav prev" onclick="previousSlide()">
+<i class="ri-arrow-left-s-line text-xl"></i>
+</button>
+<button class="carousel-nav next" onclick="nextSlide()">
+<i class="ri-arrow-right-s-line text-xl"></i>
+</button>
+</div>
+
+<div class="carousel-dots" id="carouselDots">
+<div class="carousel-dot active" onclick="goToSlide(0)"></div>
+<div class="carousel-dot" onclick="goToSlide(1)"></div>
+<div class="carousel-dot" onclick="goToSlide(2)"></div>
+<div class="carousel-dot" onclick="goToSlide(3)"></div>
+<div class="carousel-dot" onclick="goToSlide(4)"></div>
+</div>
+</div>
+</section>
+
+<section class="py-20 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h3 class="text-3xl font-poppins font-bold text-secondary mb-6">Join Our Satisfied Clients</h3>
+<p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8">Ready to experience the same level of quality and professionalism? Let's discuss your next construction project.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-primary text-white px-8 py-4 !rounded-button font-semibold text-lg hover:bg-opacity-90 transition-all duration-300 whitespace-nowrap">Start Your Project</button>
+<button class="border-2 border-primary text-primary px-8 py-4 !rounded-button font-semibold text-lg hover:bg-primary hover:text-white transition-all duration-300 whitespace-nowrap">View Our Portfolio</button>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="bg-black text-white py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div>
+<a href="index.html">
+    <div class="flex flex-col items-center">
+      <img src="skyline_planners_and_builders-removebg-preview.png" alt="Logo" class="h-12 w-auto" />
+      <div class="text font-['Pacifico'] text-primary ">Skyline planners & builders</div>
+    </div>
+</a><p class="text-gray-400 mb-6">Building tomorrow's skyline with precision, quality, and innovation. Your trusted construction partner for over 25 years.</p>
+<div class="flex space-x-4">
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-facebook-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-twitter-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-linkedin-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-lg hover:bg-primary transition-colors duration-300">
+<i class="ri-instagram-fill"></i>
+</a>
+</div>
+</div>
+<div>
+<h3 class="text-lg font-poppins font-semibold mb-4">Services</h3>
+<ul class="space-y-2">
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Residential Construction</a></li>
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Commercial Construction</a></li>
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Industrial Construction</a></li>
+<li><a href="Our-Projects.html" class="text-gray-400 hover:text-primary transition-colors duration-300">Renovation Services</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-poppins font-semibold mb-4">Company</h3>
+<ul class="space-y-2">
+<li><a href="About-Us.html" class="text-gray-400 hover:text-primary transition-colors duration-300">About Us</a></li>
+<li><a href="About-Us.html#founders" class="text-gray-400 hover:text-primary transition-colors duration-300">Our Co-founders</a></li>
+<li><a href="About-Us.html#timeline" class="text-gray-400 hover:text-primary transition-colors duration-300">Our Journey</a></li>
+<li><a href="About-Us.html#trust" class="text-gray-400 hover:text-primary transition-colors duration-300">Clients & Trust</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-poppins font-semibold mb-4">Contact Info</h3>
+<div class="space-y-3">
+<div class="flex items-center space-x-3">
+<i class="ri-map-pin-line text-primary"></i>
+<span class="text-gray-400 text-sm">Anjuman Street, Corporation Bank, Guntakal, 515801</span>
+</div>
+<div class="flex items-center space-x-3">
+<i class="ri-phone-line text-primary"></i>
+<a href="tel:+916300115501" class="text-gray-400 text-sm hover:text-primary transition-colors duration-300">+1 (630) 011-5501</a>
+</div>
+<div class="flex items-center space-x-3">
+<i class="ri-mail-line text-primary"></i>
+<a href="mailto:info@SkylinePlanners&Builders.com" class="text-gray-400 text-sm hover:text-primary transition-colors duration-300">info@SkylinePlanners&Builders.com</a>
+</div>  
+<!-- <span class="text-gray-400 text-sm">info@SkylinePlanners&Builders.com</span> -->
+</div>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-800 mt-8 pt-8 text-center">
+<p class="text-gray-400">&copy; 2025 Skyline Planners & Builders. All rights reserved. | Privacy Policy | Terms of Service</p>
+</div>
+</div>
+</footer>
+
+<script id="carousel-functionality">
+document.addEventListener('DOMContentLoaded', function() {
+let currentSlide = 0;
+const slides = document.querySelectorAll('.carousel-slide');
+const totalSlides = slides.length;
+const track = document.getElementById('carouselTrack');
+const dots = document.querySelectorAll('.carousel-dot');
+const backgroundGradient = document.getElementById('backgroundGradient');
+let autoPlayInterval;
+let isPlaying = true;
+
+const gradientClasses = ['bg-gradient-1', 'bg-gradient-2', 'bg-gradient-3', 'bg-gradient-4', 'bg-gradient-5'];
+
+function updateCarousel() {
+const slideWidth = window.innerWidth <= 768 ? 100 : window.innerWidth <= 1024 ? 50 : 33.333;
+track.style.transform = `translateX(-${currentSlide * slideWidth}%)`;
+
+dots.forEach((dot, index) => {
+dot.classList.toggle('active', index === currentSlide);
+});
+
+backgroundGradient.className = `background-gradient ${gradientClasses[currentSlide]}`;
+
+animateStars();
+}
+
+function animateStars() {
+const currentCard = slides[currentSlide];
+const stars = currentCard.querySelectorAll('.star');
+const rating = parseFloat(currentCard.querySelector('.star-rating').dataset.rating);
+
+stars.forEach((star, index) => {
+star.classList.remove('filled', 'star-animation');
+setTimeout(() => {
+if (index < Math.floor(rating)) {
+star.classList.add('filled', 'star-animation');
+} else if (index === Math.floor(rating) && rating % 1 !== 0) {
+star.classList.add('filled', 'star-animation');
+}
+}, index * 100);
+});
+}
+
+window.nextSlide = function() {
+currentSlide = (currentSlide + 1) % totalSlides;
+updateCarousel();
+resetAutoPlay();
+};
+
+window.previousSlide = function() {
+currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+updateCarousel();
+resetAutoPlay();
+};
+
+window.goToSlide = function(index) {
+currentSlide = index;
+updateCarousel();
+resetAutoPlay();
+};
+
+function startAutoPlay() {
+autoPlayInterval = setInterval(() => {
+if (isPlaying) {
+nextSlide();
+}
+}, 5000);
+}
+
+function resetAutoPlay() {
+clearInterval(autoPlayInterval);
+startAutoPlay();
+}
+
+function pauseAutoPlay() {
+isPlaying = false;
+}
+
+function resumeAutoPlay() {
+isPlaying = true;
+}
+
+document.addEventListener('visibilitychange', function() {
+if (document.hidden) {
+pauseAutoPlay();
+} else {
+resumeAutoPlay();
+}
+});
+
+updateCarousel();
+startAutoPlay();
+
+window.addEventListener('resize', updateCarousel);
+});
+</script>
+
+<script id="video-controls">
+function playVideo(playButton) {
+const videoContainer = playButton.closest('.video-container');
+const video = videoContainer.querySelector('video');
+const controls = videoContainer.querySelector('.video-controls');
+
+playButton.style.display = 'none';
+controls.style.opacity = '1';
+video.play();
+}
+
+function togglePlay(button) {
+const video = button.closest('.video-container').querySelector('video');
+const icon = button.querySelector('i');
+
+if (video.paused) {
+video.play();
+icon.className = 'ri-pause-fill';
+} else {
+video.pause();
+icon.className = 'ri-play-fill';
+}
+}
+
+function toggleMute(button) {
+const video = button.closest('.video-container').querySelector('video');
+const icon = button.querySelector('i');
+
+if (video.muted) {
+video.muted = false;
+icon.className = 'ri-volume-up-fill';
+} else {
+video.muted = true;
+icon.className = 'ri-volume-mute-fill';
+}
+}
+
+function toggleFullscreen(button) {
+const videoContainer = button.closest('.video-container');
+const video = videoContainer.querySelector('video');
+
+if (document.fullscreenElement) {
+document.exitFullscreen();
+} else {
+video.requestFullscreen();
+}
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+const videos = document.querySelectorAll('video');
+videos.forEach(video => {
+video.addEventListener('ended', function() {
+const playOverlay = this.closest('.video-container').querySelector('.play-overlay');
+const controls = this.closest('.video-container').querySelector('.video-controls');
+playOverlay.style.display = 'flex';
+controls.style.opacity = '0';
+});
+
+video.addEventListener('loadstart', function() {
+this.muted = true;
+});
+});
+});
+</script>
+
+<script id="smooth-scrolling">
+document.addEventListener('DOMContentLoaded', function() {
+const links = document.querySelectorAll('a[href^="#"]');
+links.forEach(link => {
+link.addEventListener('click', function(e) {
+e.preventDefault();
+const target = document.querySelector(this.getAttribute('href'));
+if (target) {
+target.scrollIntoView({
+behavior: 'smooth',
+block: 'start'
+});
+}
+});
+});
+});
+</script>
+
+</body>
+</html>
